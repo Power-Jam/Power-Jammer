@@ -3,10 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "concurrently -k \"next dev\" \"node --watch bot/index.js\"",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "concurrently -k \"next start\" \"node bot/index.js\""
   },
   "dependencies": {
     "concurrently": "^10.0.7",
