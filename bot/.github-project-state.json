@@ -1,0 +1,906 @@
+{
+  "PVTI_lADOE0nuqc4BiHkBzhKQR78": {
+    "title": "Designing the system architecture",
+    "status": "Blocked",
+    "url": "https://github.com/Power-Jam/Issues/issues/55",
+    "contributors": [
+      "mohamad-dot"
+    ],
+    "description": "In difference here the system architecture is being designed and is explaining which components are connected to eachother on which protocols etc."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhKQHqo": {
+    "title": "Pipeline design",
+    "status": "Blocked",
+    "url": "https://github.com/Power-Jam/Issues/issues/53",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss",
+      "lenaniedermair"
+    ],
+    "description": "Designing the pipeline which is passing the input towards an output. \n\nConnecting the systems together."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLYkfU": {
+    "title": "Presentation prep",
+    "status": "In review",
+    "url": "https://github.com/Power-Jam/Issues/issues/67",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss",
+      "lenaniedermair"
+    ],
+    "description": "Creating the presentation for the final delivery in Belgium"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhKQSxY": {
+    "title": "Creating the backend system",
+    "status": "In review",
+    "url": "https://github.com/Power-Jam/Back-End/issues/4",
+    "contributors": [
+      "JipVoss",
+      "mohamad-dot",
+      "antoniaspitzer"
+    ],
+    "description": "Here you start to develop techniques to make a POC"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhKaOMk": {
+    "title": "Progress update meeting teachers",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/59",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "AlexVH15",
+      "JipVoss",
+      "mohamad-dot",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhKaOdA": {
+    "title": "Assignments",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/60",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "AlexVH15",
+      "JipVoss",
+      "mohamad-dot",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": "Finishing and prepping for assignment 1, 2 and 3 for the defense"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhD1y3A": {
+    "title": "Implement a Dashboard screen ",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/37",
+    "contributors": [
+      "mohamad-dot"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhF6s3I": {
+    "title": "Integrating all components into the suitcase",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/52",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "JipVoss",
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhFrS3g": {
+    "title": "Delivery Sprint PowerPoint",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/50",
+    "contributors": [
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": "Final presentation of the module for thursday"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhFoEzw": {
+    "title": "Researching Raspberry Pi dashboard development",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/49",
+    "contributors": [
+      "AlexVH15",
+      "mohamad-dot"
+    ],
+    "description": "Researching how to develop and run the dashboard on a Raspberry Pi, including database integration, LoRaWAN connectivity, and GitHub collaboration. I will also review the GitHub repositories provided by Volker to understand the existing code and available resources. The main goal is to find a practical way to connect the dashboard to the physical screen, display real-time data, and identify the software and hardware requirements needed for implementation."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhEbMn8": {
+    "title": "First level design",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/eez-studio-project/issues/2",
+    "contributors": [
+      "LuukSteusfij",
+      "lenaniedermair"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhEbsSU": {
+    "title": "Cube direction system",
+    "status": "Blocked",
+    "url": "https://github.com/Power-Jam/Issues/issues/45",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhEdRPc": {
+    "title": "Implementing the charging system.",
+    "status": "Blocked",
+    "url": "https://github.com/Power-Jam/Issues/issues/46",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhCsUqE": {
+    "title": "Iterate high-fidelity prototype",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/31",
+    "contributors": [
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhCH2i0": {
+    "title": "Create git repositories",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/24",
+    "contributors": [
+      "LuukSteusfij"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhCbHjw": {
+    "title": "Stakeholder meeting prep",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/28",
+    "contributors": [
+      "LuukSteusfij"
+    ],
+    "description": "Creating a presentation for the stakeholder to present the current progress of the project. Where we want to create a more of a conversation like environment instead of presenting presenting.\n\nPowerpoint should contain:\n1. Demo's of all the progress.\n2. Explanation of the research\n3. Next steps.\n\nReviewer: Jip"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhCIAAU": {
+    "title": "Research and design casing",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/27",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "AlexVH15"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhCH6WY": {
+    "title": "Research touch screen",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/26",
+    "contributors": [
+      "levidepruyssenaere",
+      "JurTeuwen04",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhAtz4I": {
+    "title": "Analyse heuristics evaluation results",
+    "status": "In review",
+    "url": "https://github.com/Power-Jam/Issues/issues/20",
+    "contributors": [
+      "LuukSteusfij",
+      "mohamad-dot"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhAt2Ag": {
+    "title": "Analyse usability test results",
+    "status": "In review",
+    "url": "https://github.com/Power-Jam/Issues/issues/21",
+    "contributors": [
+      "levidepruyssenaere",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg9MQv8": {
+    "title": "Portfolio work",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/5",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg9MKqY": {
+    "title": "Userstories",
+    "status": "Blocked",
+    "url": "https://github.com/Power-Jam/Issues/issues/4",
+    "contributors": [
+      "JipVoss",
+      "mohamad-dot"
+    ],
+    "description": "User stories is a nice way to describe to a developer or other stakeholders what kind of tasks your taking up and how it's benefiting the user."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg-btKs": {
+    "title": "Story board creation",
+    "status": "Blocked",
+    "url": "https://github.com/Power-Jam/Issues/issues/9",
+    "contributors": [
+      "levidepruyssenaere",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg9XYiY": {
+    "title": "Midterm presentation building",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/6",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": "This is the presentation for the students about our project. The presentation contains the following:\n1. Who are we\n2. Context\n3. The solution\n4. Next steps"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg96pDY": {
+    "title": "Scenario documentation",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/7",
+    "contributors": [
+      "LuukSteusfij",
+      "AlexVH15",
+      "JipVoss",
+      "mohamad-dot"
+    ],
+    "description": "Create a document containing the scenarios of our designs and explain how the scenarios connect to the concept design"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg9MKZg": {
+    "title": "MoSCoW table / list",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/3",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss",
+      "mohamad-dot"
+    ],
+    "description": "Based on the requirements and userstories we're going to prioritize the work with MoSCoW: \n1. Must have \n2. Should have \n3. Could have \n4. Won't have\n\nWith this list we can continue with the project."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg_c_U8": {
+    "title": "Creating the moderated usability test",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/17",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss",
+      "mohamad-dot"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg_MFlk": {
+    "title": "Creating the unmoderated usability test",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/12",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss",
+      "mohamad-dot"
+    ],
+    "description": "Creating the second test we're going to preform. Therefor we create an unmoderated task test in RUXAILAB."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg9MJ7w": {
+    "title": "Concept design document",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/2",
+    "contributors": [
+      "levidepruyssenaere",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": "The following is expected from the concept design document:\n1. A detailed story of what the product is going to do (think about how does the thing work, what should it learn the people and how is it going to convince the village).\n2. Create a requirements list: what is the MVP (Minimal Valuable Product)?\n3. Add the first concept designs"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg-buZk": {
+    "title": "First wireframes creation",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/10",
+    "contributors": [
+      "LuukSteusfij",
+      "JurTeuwen04",
+      "lenaniedermair"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg-KHT0": {
+    "title": "Usability test preparation",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/8",
+    "contributors": [
+      "AlexVH15",
+      "JipVoss",
+      "mohamad-dot"
+    ],
+    "description": "Create a usertest with the design. Which can be preformed prefferably with the community on distance, otherwise the best would be to create a second best usertest case."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg_YofA": {
+    "title": "Conduct heuristics evaluation on own prototype",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/14",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "AlexVH15",
+      "JipVoss",
+      "mohamad-dot",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg_Yr94": {
+    "title": "Change low-fid prototype to high-fid",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/16",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhAbTFI": {
+    "title": "Execute usability tests",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/19",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "AlexVH15",
+      "JipVoss",
+      "mohamad-dot",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzg_YqRw": {
+    "title": "Iterate on prototype based on test results",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/15",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhAbP0k": {
+    "title": "Final presentation building",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/18",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "AlexVH15",
+      "JipVoss",
+      "mohamad-dot",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhCsSzY": {
+    "title": "Order hardware parts",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/30",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss",
+      "mohamad-dot",
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhCbYXE": {
+    "title": "Stakeholder meeting",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/29",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "AlexVH15",
+      "JipVoss",
+      "mohamad-dot",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": "Having a meeting with the stakeholder from 14 - 15 about the current progress of the project. Make sure this talk is more a conversation type of talk instead of a presentation one."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhDXKaQ": {
+    "title": "Speed course how to use Github Projects and Issues",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/32",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss",
+      "lenaniedermair"
+    ],
+    "description": "On Tuesday from 8:50 - 9:00 the team will explain how the ticketing system works and how this ticket helps to improve the tasks division overview."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhD1ddw": {
+    "title": "Analyse client feedback",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/35",
+    "contributors": [
+      "LuukSteusfij"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhD144U": {
+    "title": "Make screen working",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/38",
+    "contributors": [
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhD1TbM": {
+    "title": "3D printer experimenting",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/34",
+    "contributors": [
+      "levidepruyssenaere",
+      "AlexVH15"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhEbhbY": {
+    "title": "Scrumboard fix",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/44",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhEucJ0": {
+    "title": "LoRa implementation",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Back-End/issues/1",
+    "contributors": [
+      "mohamad-dot",
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhEbBVg": {
+    "title": "Create digital electrical design",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/42",
+    "contributors": [
+      "LuukSteusfij",
+      "JipVoss"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhD7Xbs": {
+    "title": "Integrate all components into board",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/39",
+    "contributors": [
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhD1MSA": {
+    "title": "Design a Dashboard screen",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/33",
+    "contributors": [
+      "mohamad-dot"
+    ],
+    "description": "We want a dashboard screen with voltage and other measurements, which we will make in figma"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhEa84M": {
+    "title": "3D modeling + Printing",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/41",
+    "contributors": [
+      "levidepruyssenaere",
+      "AlexVH15"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhFtjUA": {
+    "title": "Soldering boards",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/51",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhD1ewg": {
+    "title": "Inventarise hardware components",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/36",
+    "contributors": [
+      "LuukSteusfij",
+      "mohamad-dot"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhFbD7g": {
+    "title": "Research MQTT over LoRaWAN connection",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/48",
+    "contributors": [
+      "LuukSteusfij",
+      "AlexVH15"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhD7Y_Q": {
+    "title": "Implement first level",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/eez-studio-project/issues/1",
+    "contributors": [
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhFVG1s": {
+    "title": "Implementing screens on hardware system",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/47",
+    "contributors": [
+      "JurTeuwen04",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhFrVjU": {
+    "title": "implementing it in eez studio",
+    "status": "Backlog",
+    "url": "https://github.com/Power-Jam/eez-studio-project/issues/3",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLJeks": {
+    "title": "Pen testing",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/62",
+    "contributors": [
+      "mohamad-dot"
+    ],
+    "description": "Testing the system on vulnerabilities."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLJf8w": {
+    "title": "Internship prep",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/63",
+    "contributors": [
+      "mohamad-dot"
+    ],
+    "description": "Finding, proposing and signing for (graduation) internship"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLYQwA": {
+    "title": "Connect suitcase to Back-end/front-end",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/65",
+    "contributors": [
+      "AlexVH15"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLYRdY": {
+    "title": "Solder voltage sensor",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/66",
+    "contributors": [
+      "AlexVH15",
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLERNo": {
+    "title": "Integrate new voltage sensor",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/61",
+    "contributors": [
+      "AlexVH15",
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLgMUg": {
+    "title": "Creating rule document",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/68",
+    "contributors": [
+      "LuukSteusfij",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLgNv8": {
+    "title": "Create wireframes device AI features",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/69",
+    "contributors": [
+      "LuukSteusfij",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhKZ1HA": {
+    "title": "Calculating and documenting Battery usages",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/57",
+    "contributors": [
+      "AlexVH15",
+      "JurTeuwen04"
+    ],
+    "description": "Creating a calculation and documenting the use of electricity in the suitcase to get a better indications of the length of use."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhKZ7UA": {
+    "title": "Create AI Business Model Canvas",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/58",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij",
+      "AlexVH15",
+      "JipVoss",
+      "mohamad-dot",
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLu5FU": {
+    "title": "Implement battery overlay into frontend",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/75",
+    "contributors": [
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhKQOdY": {
+    "title": "Analysing the datasets",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/54",
+    "contributors": [
+      "LuukSteusfij",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": "In this task you analyse the dataset provided by Francios. To create an idea of how the model should analyse and classify/predict."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLt2kk": {
+    "title": "Integrate usage mock data into backend",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/70",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLYLAM": {
+    "title": "Create mocked CSV files",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/64",
+    "contributors": [
+      "LuukSteusfij",
+      "AlexVH15",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLzkJk": {
+    "title": "Implement battery pop-up into frontend",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/77",
+    "contributors": [
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLueOA": {
+    "title": "Reintegrating device internals",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/71",
+    "contributors": [
+      "LuukSteusfij"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLugTg": {
+    "title": "Fix temperature sensor",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/72",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLuhY8": {
+    "title": "Fix RFID readers",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/73",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLuiXw": {
+    "title": "Fix USB-C extension cable",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/74",
+    "contributors": [
+      "LuukSteusfij"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLzjEw": {
+    "title": "Analysing back and forward gateway (LORAWAN)",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/76",
+    "contributors": [
+      "AlexVH15",
+      "mohamad-dot",
+      "JurTeuwen04"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDOhs": {
+    "title": "Implement level 2",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/78",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDQeE": {
+    "title": "Design level 2",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/79",
+    "contributors": [
+      "LuukSteusfij"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDSqo": {
+    "title": "Design onboarding",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/80",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDUXQ": {
+    "title": "Implement onboarding",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/81",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDiog": {
+    "title": "Design language selection screen",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/82",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDl5U": {
+    "title": "Implement localization (different languages support)",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/83",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDnsc": {
+    "title": "Design remaining levels (all chapters)",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/84",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDs4k": {
+    "title": "Implement sounds",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/85",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMEGso": {
+    "title": "Test solution in South African context",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/86",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMEI8o": {
+    "title": "Test solution in target community",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/87",
+    "contributors": [],
+    "description": "Depends on if it is possible (contant clients)"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMELhM": {
+    "title": "Port dashboard from laptop to Raspberry Pi",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/88",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMEVHQ": {
+    "title": "Creating a more safe and automated dev environment in Github",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/90",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": "Changing the branch protections rules. Update includes:\n1. Scrumboard automation from review to done after code review has been approved.\n2. Added manditory code reviews before merging.\n3. Updated the sprint timelines to automatically display in their representive sprint and the current loads the current ongoing sprint."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMENQU": {
+    "title": "Merge 3 dashboards into 1",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/89",
+    "contributors": [
+      "mohamad-dot"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhNFTsw": {
+    "title": "Test task (Power-Jammer)",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Issues/issues/95",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": "A test item to check if the connection with the bot is working correctly!"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMEh-0": {
+    "title": "Write recommendation/handover document",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/91",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMEq98": {
+    "title": "Redesign dashboard UI",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/93",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMEwVc": {
+    "title": "Share solution with clients",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/94",
+    "contributors": [],
+    "description": ""
+  }
+}
