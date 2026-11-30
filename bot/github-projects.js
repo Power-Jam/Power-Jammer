@@ -1,7 +1,10 @@
-require("dotenv").config({ path: ".env.local" });
 
-const fs = require("node:fs/promises");
 const path = require("node:path");
+const fs = require("node:fs/promises");
+
+require("dotenv").config({
+  path: path.resolve(__dirname, "../.env.local"),
+});
 
 const TOKEN = process.env.GITHUB_TOKEN;
 const OWNER = process.env.GITHUB_OWNER;
@@ -28,7 +31,9 @@ if (
 }
 
 if (!["organization", "user"].includes(OWNER_TYPE)) {
-  throw new Error("GITHUB_OWNER_TYPE must be organization or user");
+  throw new Error(
+    "GITHUB_OWNER_TYPE must be organization or user"
+  );
 }
 
 const query = `
@@ -47,14 +52,26 @@ const query = `
               ... on Issue {
                 title
                 url
-              }
-              ... on PullRequest {
+                body
+                assignees(first: 100) {
+                    nodes { login }
+                }
+                }
+                ... on PullRequest {
                 title
                 url
-              }
-              ... on DraftIssue {
-                title
-              }
+                body
+                assignees(first: 100) {
+                    nodes { login }
+                }
+                author {
+                    login
+                }
+                }
+                ... on DraftIssue {
+                    title
+                    body
+                }
             }
             fieldValueByName(name: "Status") {
               ... on ProjectV2ItemFieldSingleSelectValue {
@@ -117,7 +134,6 @@ async function fetchProjectItems() {
     cursor = project.items.pageInfo.hasNextPage
       ? project.items.pageInfo.endCursor
       : null;
-
   } while (cursor);
 
   return { projectTitle, items };
@@ -144,19 +160,43 @@ async function saveState(state) {
   await fs.rename(temporaryFile, STATE_FILE);
 }
 
+function getContributors(content) {
+  const contributors = [
+    ...new Set(
+      (content?.assignees?.nodes ?? [])
+        .map((user) => user?.login)
+        .filter(Boolean)
+    ),
+  ];
+
+  // Use the PR author if there are no assignees.
+  if (contributors.length === 0 && content?.author?.login) {
+    contributors.push(content.author.login);
+  }
+
+  return contributors;
+}
+
 async function checkProject(onTaskDone) {
   const previousState = await loadState();
-  const { projectTitle, items } =
-    await fetchProjectItems();
+  const { projectTitle, items } = await fetchProjectItems();
 
   const currentState = {};
 
   for (const item of items) {
+    const content = item.content;
     const status = item.fieldValueByName?.name ?? null;
-    const title = item.content?.title ?? "Untitled task";
-    const url = item.content?.url ?? null;
+    const title = content?.title ?? "Untitled task";
+    const url = content?.url ?? null;
+    const contributors = getContributors(content);
 
-    currentState[item.id] = { title, status, url };
+    const taskState = {
+      title,
+      status,
+      url,
+      contributors,
+      description: content?.body ?? "",
+    };
 
     const previous = previousState?.[item.id];
 
@@ -167,14 +207,26 @@ async function checkProject(onTaskDone) {
       status === "Done"
     ) {
       await onTaskDone({
-        title,
-        url,
+        ...taskState,
         projectTitle,
       });
+
+      // Record this successful notification immediately.
+      await saveState({
+        ...previousState,
+        ...currentState,
+        [item.id]: taskState,
+      });
     }
+
+    currentState[item.id] = taskState;
   }
 
   await saveState(currentState);
+
+  console.log(
+    `Checked ${items.length} tasks in ${projectTitle}`
+  );
 }
 
 async function startProjectMonitor(onTaskDone) {
