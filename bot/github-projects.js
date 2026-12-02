@@ -8,11 +8,8 @@ require("dotenv").config({
 
 const TOKEN = process.env.GITHUB_TOKEN;
 const OWNER = process.env.GITHUB_OWNER;
-const PROJECT_NUMBER = Number(
-  process.env.GITHUB_PROJECT_NUMBER
-);
-const OWNER_TYPE =
-  process.env.GITHUB_OWNER_TYPE || "organization";
+const PROJECT_NUMBER = Number(process.env.GITHUB_PROJECT_NUMBER);
+const OWNER_TYPE = process.env.GITHUB_OWNER_TYPE || "organization";
 
 const STATE_FILE = path.join(
   __dirname,
@@ -20,6 +17,7 @@ const STATE_FILE = path.join(
 );
 
 const POLL_INTERVAL = 60_000;
+const SPRINT_FIELD_NAME = "Sprints";
 
 if (
   !TOKEN ||
@@ -36,46 +34,89 @@ if (!["organization", "user"].includes(OWNER_TYPE)) {
   );
 }
 
-const query = `
+// Retrieve project items, statuses, sprint assignments
+// and the iteration configuration.
+const projectQuery = `
   query($owner: String!, $number: Int!, $cursor: String) {
     ${OWNER_TYPE}(login: $owner) {
       projectV2(number: $number) {
         title
+
+        fields(first: 100) {
+          nodes {
+            ... on ProjectV2IterationField {
+              name
+              configuration {
+                iterations {
+                  id
+                  title
+                  startDate
+                  duration
+                }
+              }
+            }
+          }
+        }
+
         items(first: 100, after: $cursor) {
           pageInfo {
             hasNextPage
             endCursor
           }
+
           nodes {
             id
+
             content {
               ... on Issue {
+                id
+                __typename
                 title
                 url
                 body
                 assignees(first: 100) {
-                    nodes { login }
+                  nodes {
+                    login
+                  }
                 }
-                }
-                ... on PullRequest {
+              }
+
+              ... on PullRequest {
+                id
+                __typename
                 title
                 url
                 body
                 assignees(first: 100) {
-                    nodes { login }
+                  nodes {
+                    login
+                  }
                 }
                 author {
-                    login
+                  login
                 }
-                }
-                ... on DraftIssue {
-                    title
-                    body
-                }
+              }
+
+              ... on DraftIssue {
+                id
+                __typename
+                title
+                body
+              }
             }
-            fieldValueByName(name: "Status") {
+
+            status: fieldValueByName(name: "Status") {
               ... on ProjectV2ItemFieldSingleSelectValue {
                 name
+              }
+            }
+
+            sprint: fieldValueByName(name: "${SPRINT_FIELD_NAME}") {
+              ... on ProjectV2ItemFieldIterationValue {
+                iterationId
+                title
+                startDate
+                duration
               }
             }
           }
@@ -85,42 +126,88 @@ const query = `
   }
 `;
 
+// Retrieve all comments for an Issue or Pull Request.
+const commentsQuery = `
+  query($id: ID!, $cursor: String) {
+    node(id: $id) {
+      ... on Issue {
+        comments(first: 100, after: $cursor) {
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
+          nodes {
+            body
+            createdAt
+            author {
+              login
+            }
+          }
+        }
+      }
+
+      ... on PullRequest {
+        comments(first: 100, after: $cursor) {
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
+          nodes {
+            body
+            createdAt
+            author {
+              login
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+async function githubGraphQL(query, variables) {
+  const response = await fetch(
+    "https://api.github.com/graphql",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${TOKEN}`,
+        "Content-Type": "application/json",
+        "User-Agent": "Power-Jammer-Bot",
+      },
+      body: JSON.stringify({
+        query,
+        variables,
+      }),
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || result.errors) {
+    throw new Error(
+      JSON.stringify(result.errors || result)
+    );
+  }
+
+  return result.data;
+}
+
+// Fetch all project items, including pagination.
 async function fetchProjectItems() {
   const items = [];
   let cursor = null;
   let projectTitle = "";
+  let sprintIterations = [];
 
   do {
-    const response = await fetch(
-      "https://api.github.com/graphql",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${TOKEN}`,
-          "Content-Type": "application/json",
-          "User-Agent": "Power-Jammer-Bot",
-        },
-        body: JSON.stringify({
-          query,
-          variables: {
-            owner: OWNER,
-            number: PROJECT_NUMBER,
-            cursor,
-          },
-        }),
-      }
-    );
+    const data = await githubGraphQL(projectQuery, {
+      owner: OWNER,
+      number: PROJECT_NUMBER,
+      cursor,
+    });
 
-    const result = await response.json();
-
-    if (!response.ok || result.errors) {
-      throw new Error(
-        JSON.stringify(result.errors || result)
-      );
-    }
-
-    const project =
-      result.data?.[OWNER_TYPE]?.projectV2;
+    const project = data?.[OWNER_TYPE]?.projectV2;
 
     if (!project) {
       throw new Error(
@@ -129,14 +216,60 @@ async function fetchProjectItems() {
     }
 
     projectTitle = project.title;
+
+    const sprintField = project.fields.nodes.find(
+      (field) => field.name === SPRINT_FIELD_NAME
+    );
+
+    if (!sprintField) {
+      throw new Error(
+        `Iteration field "${SPRINT_FIELD_NAME}" was not found in the GitHub Project.`
+      );
+    }
+
+    sprintIterations = sprintField.configuration.iterations;
+
     items.push(...project.items.nodes);
 
     cursor = project.items.pageInfo.hasNextPage
       ? project.items.pageInfo.endCursor
       : null;
+
   } while (cursor);
 
-  return { projectTitle, items };
+  return {
+    projectTitle,
+    items,
+    sprintIterations,
+  };
+}
+
+// Fetch every comment, including additional pages.
+async function fetchAllComments(contentId) {
+  const comments = [];
+  let cursor = null;
+
+  do {
+    const data = await githubGraphQL(commentsQuery, {
+      id: contentId,
+      cursor,
+    });
+
+    const content = data?.node;
+
+    if (!content?.comments) {
+      break;
+    }
+
+    comments.push(...content.comments.nodes);
+
+    cursor = content.comments.pageInfo.hasNextPage
+      ? content.comments.pageInfo.endCursor
+      : null;
+
+  } while (cursor);
+
+  return comments;
 }
 
 async function loadState() {
@@ -177,24 +310,65 @@ function getContributors(content) {
   return contributors;
 }
 
+// Determine the current sprint from the GitHub iteration configuration.
+// GitHub iteration duration is expressed in weeks.
+// The end date is exclusive.
+function getCurrentSprint(iterations, now = new Date()) {
+  for (const sprint of iterations) {
+    if (
+      !sprint?.id ||
+      !sprint.startDate ||
+      !Number.isFinite(sprint.duration)
+    ) {
+      continue;
+    }
+
+    const startTime = Date.parse(
+      `${sprint.startDate}T00:00:00Z`
+    );
+
+    // GitHub iteration duration is measured in DAYS.
+    const endTime =
+      startTime +
+      sprint.duration * 24 * 60 * 60 * 1000;
+
+    if (
+      Number.isFinite(startTime) &&
+      now.getTime() >= startTime &&
+      now.getTime() < endTime
+    ) {
+      return {
+        id: sprint.id,
+        title: sprint.title,
+        startDate: sprint.startDate,
+        endDate: new Date(endTime)
+          .toISOString()
+          .slice(0, 10),
+      };
+    }
+  }
+
+  return null;
+}
+
+// Monitor tasks and notify Discord when they become Done.
 async function checkProject(onTaskDone) {
   const previousState = await loadState();
-  const { projectTitle, items } = await fetchProjectItems();
+
+  const { projectTitle, items } =
+    await fetchProjectItems();
 
   const currentState = {};
 
   for (const item of items) {
     const content = item.content;
-    const status = item.fieldValueByName?.name ?? null;
-    const title = content?.title ?? "Untitled task";
-    const url = content?.url ?? null;
-    const contributors = getContributors(content);
+    const status = item.status?.name ?? null;
 
     const taskState = {
-      title,
+      title: content?.title ?? "Untitled task",
       status,
-      url,
-      contributors,
+      url: content?.url ?? null,
+      contributors: getContributors(content),
       description: content?.body ?? "",
     };
 
@@ -211,7 +385,6 @@ async function checkProject(onTaskDone) {
         projectTitle,
       });
 
-      // Record this successful notification immediately.
       await saveState({
         ...previousState,
         ...currentState,
@@ -229,6 +402,106 @@ async function checkProject(onTaskDone) {
   );
 }
 
+// Retrieve all completed tasks.
+async function getCompletedTasks() {
+  const { projectTitle, items } =
+    await fetchProjectItems();
+
+  const tasks = items
+    .filter(
+      (item) => item.status?.name === "Done"
+    )
+    .map((item) => ({
+      title: item.content?.title ?? "Untitled task",
+      url: item.content?.url ?? null,
+      description: item.content?.body ?? "",
+      contributors: getContributors(item.content),
+    }));
+
+  return {
+    projectTitle,
+    tasks,
+  };
+}
+
+// Retrieve In Progress tasks belonging to the current sprint.
+async function getInProgressTasks() {
+  const {
+    projectTitle,
+    items,
+    sprintIterations,
+  } = await fetchProjectItems();
+
+  const sprint = getCurrentSprint(sprintIterations);
+
+  if (!sprint) {
+    console.log("No active sprint found.");
+
+    return {
+      projectTitle,
+      sprint: null,
+      tasks: [],
+    };
+  }
+
+  // Filter by BOTH status and current sprint.
+  const matchingItems = items.filter((item) => {
+    return (
+      item.status?.name === "In progress" &&
+      item.sprint?.iterationId === sprint.id
+    );
+  });
+
+  // Retrieve comments for all matching tasks.
+  const tasks = await Promise.all(
+    matchingItems.map(async (item) => {
+      const content = item.content;
+      let comments = [];
+
+      if (
+        content?.id &&
+        ["Issue", "PullRequest"].includes(content.__typename)
+      ) {
+        comments = await fetchAllComments(content.id);
+      }
+
+      return {
+        title: content?.title ?? "Untitled task",
+        url: content?.url ?? null,
+        description: content?.body ?? "",
+        contributors: getContributors(content),
+        comments,
+      };
+    })
+  );
+
+  console.log("\n--- DEBUG: PROJECT TASKS ---");
+
+  console.log("Current sprint:", sprint);
+
+  for (const item of items) {
+    console.log({
+      title: item.content?.title,
+      status: item.status?.name,
+      sprint: item.sprint?.title,
+      iterationId: item.sprint?.iterationId,
+    });
+  }
+
+  console.log("--- END DEBUG ---\n");
+
+  console.log(
+    `Found ${tasks.length} In Progress tasks in sprint "${sprint.title}".`
+  );
+
+  return {
+    projectTitle,
+    sprint,
+    tasks,
+  };
+}
+
+// Start the periodic GitHub project monitor.
 async function startProjectMonitor(onTaskDone) {
   while (true) {
     try {
@@ -246,4 +519,8 @@ async function startProjectMonitor(onTaskDone) {
   }
 }
 
-module.exports = { startProjectMonitor };
+module.exports = {
+  startProjectMonitor,
+  getCompletedTasks,
+  getInProgressTasks,
+};
