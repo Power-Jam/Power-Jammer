@@ -1,4 +1,72 @@
 {
+  "PVTI_lADOE0nuqc4BiHkBzhLuhY8": {
+    "title": "Fix RFID readers",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/73",
+    "contributors": [
+      "JurTeuwen04",
+      "lenaniedermair",
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhNV4Nk": {
+    "title": "Setting up the LoRa network",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/98",
+    "contributors": [
+      "AlexVH15"
+    ],
+    "description": "Setting up the lora network for south-africa and working with the community so the suitcase can be used."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMEh-0": {
+    "title": "Write recommendation/handover document",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/91",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": "The handover documentation is a document containing all the details of the project for the next developers to easily continue with the project and make sure that everything is documented as clear as possible."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMEGso": {
+    "title": "Test solution in South African context",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/86",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMEI8o": {
+    "title": "Test solution in target community",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/87",
+    "contributors": [],
+    "description": "Depends on if it is possible (contant clients)"
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLueOA": {
+    "title": "Reintegrating device internals",
+    "status": "Backlog",
+    "url": "https://github.com/Power-Jam/Issues/issues/71",
+    "contributors": [
+      "LuukSteusfij"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMELhM": {
+    "title": "Port dashboard from laptop to Raspberry Pi",
+    "status": "Backlog",
+    "url": "https://github.com/Power-Jam/Issues/issues/88",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhNK1Nw": {
+    "title": "Creating the bot intergration between discord and trello",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Power-Jammer/issues/2",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": "Creating a bot which is going to take the tasks and put them up as milestone as soon as the task has been completed to automatically update the team about the progress of certain tasks."
+  },
   "PVTI_lADOE0nuqc4BiHkBzhKQR78": {
     "title": "Designing the system architecture",
     "status": "Blocked",
@@ -731,26 +799,10 @@
     ],
     "description": ""
   },
-  "PVTI_lADOE0nuqc4BiHkBzhLueOA": {
-    "title": "Reintegrating device internals",
+  "PVTI_lADOE0nuqc4BiHkBzhMDUXQ": {
+    "title": "Implement onboarding",
     "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/71",
-    "contributors": [
-      "LuukSteusfij"
-    ],
-    "description": ""
-  },
-  "PVTI_lADOE0nuqc4BiHkBzhLugTg": {
-    "title": "Fix temperature sensor",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/72",
-    "contributors": [],
-    "description": ""
-  },
-  "PVTI_lADOE0nuqc4BiHkBzhLuhY8": {
-    "title": "Fix RFID readers",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/73",
+    "url": "https://github.com/Power-Jam/Issues/issues/81",
     "contributors": [],
     "description": ""
   },
@@ -758,6 +810,15 @@
     "title": "Fix USB-C extension cable",
     "status": "To-Do",
     "url": "https://github.com/Power-Jam/Issues/issues/74",
+    "contributors": [
+      "LuukSteusfij"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDQeE": {
+    "title": "Design level 2",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/79",
     "contributors": [
       "LuukSteusfij"
     ],
@@ -778,29 +839,6 @@
     "title": "Implement level 2",
     "status": "To-Do",
     "url": "https://github.com/Power-Jam/Issues/issues/78",
-    "contributors": [],
-    "description": ""
-  },
-  "PVTI_lADOE0nuqc4BiHkBzhMDQeE": {
-    "title": "Design level 2",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/79",
-    "contributors": [
-      "LuukSteusfij"
-    ],
-    "description": ""
-  },
-  "PVTI_lADOE0nuqc4BiHkBzhMDSqo": {
-    "title": "Design onboarding",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/80",
-    "contributors": [],
-    "description": ""
-  },
-  "PVTI_lADOE0nuqc4BiHkBzhMDUXQ": {
-    "title": "Implement onboarding",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/81",
     "contributors": [],
     "description": ""
   },
@@ -832,27 +870,6 @@
     "contributors": [],
     "description": ""
   },
-  "PVTI_lADOE0nuqc4BiHkBzhMEGso": {
-    "title": "Test solution in South African context",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/86",
-    "contributors": [],
-    "description": ""
-  },
-  "PVTI_lADOE0nuqc4BiHkBzhMEI8o": {
-    "title": "Test solution in target community",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/87",
-    "contributors": [],
-    "description": "Depends on if it is possible (contant clients)"
-  },
-  "PVTI_lADOE0nuqc4BiHkBzhMELhM": {
-    "title": "Port dashboard from laptop to Raspberry Pi",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/88",
-    "contributors": [],
-    "description": ""
-  },
   "PVTI_lADOE0nuqc4BiHkBzhMEVHQ": {
     "title": "Creating a more safe and automated dev environment in Github",
     "status": "Done",
@@ -880,15 +897,6 @@
     ],
     "description": "A test item to check if the connection with the bot is working correctly!"
   },
-  "PVTI_lADOE0nuqc4BiHkBzhMEh-0": {
-    "title": "Write recommendation/handover document",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Issues/issues/91",
-    "contributors": [
-      "JipVoss"
-    ],
-    "description": ""
-  },
   "PVTI_lADOE0nuqc4BiHkBzhMEq98": {
     "title": "Redesign dashboard UI",
     "status": "To-Do",
@@ -901,6 +909,78 @@
     "status": "To-Do",
     "url": "https://github.com/Power-Jam/Issues/issues/94",
     "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhNVrYk": {
+    "title": "Create physical explanation solution",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/97",
+    "contributors": [],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhLugTg": {
+    "title": "Fix temperature sensor",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/72",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhNWrTM": {
+    "title": "Creating 1 dashboard",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/100",
+    "contributors": [
+      "mohamad-dot"
+    ],
+    "description": "Create one dashboard containing all the information on 1 space. Instead of multiple dashboards."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhNWB2I": {
+    "title": "Integrate second voltage sensor",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/99",
+    "contributors": [
+      "JurTeuwen04",
+      "lenaniedermair"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhNXA6Q": {
+    "title": "Create electrical design",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/101",
+    "contributors": [
+      "levidepruyssenaere",
+      "LuukSteusfij"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhMDSqo": {
+    "title": "Design onboarding",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/80",
+    "contributors": [
+      "antoniaspitzer"
+    ],
+    "description": ""
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhNaKJE": {
+    "title": "Creating a C4-model or AI-diagram for the design of the AI model",
+    "status": "To-Do",
+    "url": "https://github.com/Power-Jam/Issues/issues/102",
+    "contributors": [],
+    "description": "The desing is needed to create a design of the AI model and how the software components interact with each other."
+  },
+  "PVTI_lADOE0nuqc4BiHkBzhNac_I": {
+    "title": "Brainstorm about onboarding",
+    "status": "In progress",
+    "url": "https://github.com/Power-Jam/Issues/issues/103",
+    "contributors": [
+      "AlexVH15",
+      "antoniaspitzer"
+    ],
     "description": ""
   }
 }
