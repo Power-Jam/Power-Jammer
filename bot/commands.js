@@ -115,86 +115,102 @@ async function execute(interaction) {
   }
 
   // LOAD
-  if (commandName === "load") {
-    await interaction.deferReply({ ephemeral: true });
+    if (commandName === "load") {
+    await interaction.deferReply({ ephemeral: false });
 
     try {
-      const { projectTitle, tasks } = await getInProgressTasks();
+        const { projectTitle, tasks } = await getInProgressTasks();
 
-      if (!tasks.length) {
+        if (!tasks.length) {
         return interaction.editReply(
-          "There are currently no tasks in progress."
+            "There are currently no tasks in progress."
         );
-      }
-
-      let output = `# ${projectTitle}\n`;
-      output += `## Tasks in progress: ${tasks.length}\n\n`;
-
-      for (const [index, task] of tasks.entries()) {
-        output += `**${index + 1}. ${task.title}**\n`;
-
-        if (task.url) {
-          output += `${task.url}\n`;
         }
 
-        output += `**Contributors:** ${
-          task.contributors.length
+        const chunks = [];
+        let currentMessage =
+        `# ${projectTitle}\n` +
+        `## Tasks in progress: ${tasks.length}\n\n`;
+
+        for (const [index, task] of tasks.entries()) {
+        let taskOutput = `**${index + 1}. ${task.title}**\n`;
+
+        if (task.url) {
+            taskOutput += `${task.url}\n`;
+        }
+
+        taskOutput += `**Contributors:** ${
+            task.contributors?.length
             ? task.contributors.join(", ")
             : "None assigned"
         }\n`;
 
-        output += `**Comments (${task.comments.length}):**\n`;
+        const comments = task.comments ?? [];
 
-        if (!task.comments.length) {
-          output += "No comments yet.\n";
+        taskOutput += `**Comments (${comments.length}):**\n`;
+
+        if (!comments.length) {
+            taskOutput += "No comments yet.\n";
         } else {
-          for (const comment of task.comments) {
-            const author = comment.author?.login ?? "Unknown user";
-            const date = new Date(comment.createdAt).toLocaleString();
+            for (const comment of comments) {
+            const author =
+                comment.author?.login ?? "Unknown user";
 
-            output += `- **${author}** (${date}):\n`;
-            output += `${comment.body}\n`;
+            const date = new Date(
+                comment.createdAt
+            ).toLocaleString();
+
+            taskOutput += `- **${author}** (${date}):\n`;
+            taskOutput += `${comment.body}\n`;
 
             if (comment.url) {
-              output += `${comment.url}\n`;
+                taskOutput += `${comment.url}\n`;
             }
-          }
+            }
         }
 
-        output += "\n---\n\n";
-      }
+        taskOutput += "\n---\n\n";
 
-      // Split the response into messages within Discord's 2,000-character limit.
-      const chunks = [];
-      while (output.length > 0) {
-        let splitAt = Math.min(1900, output.length);
-
-        if (splitAt < output.length) {
-          const newline = output.lastIndexOf("\n", splitAt);
-          if (newline > 0) splitAt = newline;
+        // Split only between tasks when possible.
+        if (
+            currentMessage.length + taskOutput.length > 1900 &&
+            currentMessage.trim().length > 0
+        ) {
+            chunks.push(currentMessage);
+            currentMessage = "";
         }
 
-        chunks.push(output.slice(0, splitAt));
-        output = output.slice(splitAt);
-      }
+        // Handle an individual task that exceeds the message limit.
+        if (taskOutput.length > 1900) {
+            for (let i = 0; i < taskOutput.length; i += 1900) {
+            chunks.push(taskOutput.slice(i, i + 1900));
+            }
+        } else {
+            currentMessage += taskOutput;
+        }
+        }
 
-      await interaction.editReply(chunks.shift());
+        if (currentMessage.trim()) {
+        chunks.push(currentMessage);
+        }
 
-      for (const chunk of chunks) {
+        await interaction.editReply(chunks.shift());
+
+        for (const chunk of chunks) {
         await interaction.followUp({
-          content: chunk,
-          ephemeral: true,
+            content: chunk,
+            ephemeral: false,
         });
-      }
+        }
 
     } catch (error) {
-      console.error("Load command failed:", error);
+        console.error("Load command failed:", error);
 
-      return interaction.editReply(
+        return interaction.editReply(
         "Unable to retrieve in-progress tasks right now."
-      );
+        );
     }
-  }
+    }
 }
 
 module.exports = {
