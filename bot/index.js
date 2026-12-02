@@ -60,6 +60,90 @@ async function registerCommands() {
   console.log("Slash commands registered successfully.");
 }
 
+// Send a milestone notification when a task changes status.
+async function sendMilestoneNotification(task) {
+  const channelId =
+    process.env.DISCORD_MILESTONE_CHANNEL_ID;
+
+  if (!channelId) {
+    throw new Error(
+      "DISCORD_MILESTONE_CHANNEL_ID is missing from .env.local"
+    );
+  }
+
+  const channel = await client.channels.fetch(channelId);
+
+  if (!channel?.isTextBased() || !channel.isSendable()) {
+    throw new Error(
+      "Milestone channel not found or is not sendable."
+    );
+  }
+
+  // Convert GitHub contributors into Discord mentions
+  // where a mapping exists.
+  const contributors = (task.contributors ?? []).map(
+    (login) => {
+      const discordId = discordIds.get(login.toLowerCase());
+
+      return discordId
+        ? `<@${discordId}>`
+        : `@${login}`;
+    }
+  );
+
+  const description = task.description?.trim()
+    ? task.description.slice(0, 4000)
+    : "No description provided.";
+
+  const embed = new EmbedBuilder()
+    .setColor(0x5865F2)
+    .setTitle("Task status updated")
+    .setDescription(
+      `**${task.title}**\n\n${description}`
+    )
+    .addFields(
+      {
+        name: "Previous status",
+        value: task.previousStatus || "Unknown",
+        inline: true,
+      },
+      {
+        name: "New status",
+        value: task.newStatus || "Unknown",
+        inline: true,
+      },
+      {
+        name: "Contributors",
+        value: contributors.length
+          ? contributors.join(", ").slice(0, 1024)
+          : "None assigned",
+        inline: false,
+      },
+      {
+        name: "Project",
+        value: task.projectTitle || "Unknown project",
+        inline: false,
+      }
+    )
+    .setTimestamp();
+
+  if (task.url) {
+    embed.setURL(task.url);
+  }
+
+  await channel.send({
+    embeds: [embed],
+    allowedMentions: {
+      parse: [],
+      users: [],
+    },
+  });
+
+  console.log(
+    `Milestone notification sent: ${task.title} (${task.previousStatus} -> ${task.newStatus})`
+  );
+}
+
 // Bot ready
 client.once(Events.ClientReady, async (readyClient) => {
   console.log(`Bot online: ${readyClient.user.tag}`);
@@ -70,67 +154,10 @@ client.once(Events.ClientReady, async (readyClient) => {
     console.error("Command registration failed:", error);
   }
 
-  // Start GitHub monitoring
+  // Start GitHub monitoring.
+  // Every status change is sent to #milestone.
   startProjectMonitor(async (task) => {
-    const channel = await readyClient.channels.fetch(
-      process.env.DISCORD_CHANNEL_ID
-    );
-
-    if (!channel?.isTextBased() || !channel.isSendable()) {
-      throw new Error("Discord channel is not sendable");
-    }
-
-    const userIds = [
-      ...new Set(
-        (task.contributors ?? [])
-          .map((login) =>
-            discordIds.get(login.toLowerCase())
-          )
-          .filter((id) => /^\d{17,20}$/.test(id ?? ""))
-      ),
-    ];
-
-    const mentions = userIds
-      .map((id) => `<@${id}>`)
-      .join(" ");
-
-    const embed = new EmbedBuilder()
-      .setColor(0x57F287)
-      .setTitle("Task completed!")
-      .setDescription(`**${task.title}**`)
-      .addFields(
-        {
-          name: "Description",
-          value: task.description?.trim()
-            ? task.description.slice(0, 1024)
-            : "No description provided",
-        },
-        {
-          name: "Contributors",
-          value: mentions || "No linked contributors",
-        },
-        {
-          name: "Project",
-          value: task.projectTitle,
-        }
-      )
-      .setTimestamp();
-
-    if (task.url) {
-      embed.setURL(task.url);
-    }
-
-    await channel.send({
-      embeds: [embed],
-      allowedMentions: {
-        parse: [],
-        users: [],
-      },
-    });
-
-    // Note: mentions inside embeds do not trigger notifications.
-    // If notifications are desired, include mentions in message content.
-    console.log(`Posted completed task: ${task.title}`);
+    await sendMilestoneNotification(task);
   });
 });
 

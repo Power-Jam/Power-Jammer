@@ -227,7 +227,8 @@ async function fetchProjectItems() {
       );
     }
 
-    sprintIterations = sprintField.configuration.iterations;
+    sprintIterations =
+      sprintField.configuration.iterations ?? [];
 
     items.push(...project.items.nodes);
 
@@ -310,8 +311,8 @@ function getContributors(content) {
   return contributors;
 }
 
-// Determine the current sprint from the GitHub iteration configuration.
-// GitHub iteration duration is expressed in weeks.
+// Determine the current sprint from GitHub iteration configuration.
+// GitHub iteration duration is measured in days.
 // The end date is exclusive.
 function getCurrentSprint(iterations, now = new Date()) {
   for (const sprint of iterations) {
@@ -327,7 +328,6 @@ function getCurrentSprint(iterations, now = new Date()) {
       `${sprint.startDate}T00:00:00Z`
     );
 
-    // GitHub iteration duration is measured in DAYS.
     const endTime =
       startTime +
       sprint.duration * 24 * 60 * 60 * 1000;
@@ -351,50 +351,63 @@ function getCurrentSprint(iterations, now = new Date()) {
   return null;
 }
 
-// Monitor tasks and notify Discord when they become Done.
-async function checkProject(onTaskDone) {
+// Monitor tasks and notify when ANY status changes.
+async function checkProject(onStatusChanged) {
   const previousState = await loadState();
 
-  const { projectTitle, items } =
-    await fetchProjectItems();
+  const {
+    projectTitle,
+    items,
+  } = await fetchProjectItems();
 
   const currentState = {};
 
   for (const item of items) {
     const content = item.content;
+
+    // Ignore project items without an issue or PR.
+    if (!content) continue;
+
     const status = item.status?.name ?? null;
 
     const taskState = {
-      title: content?.title ?? "Untitled task",
+      title: content.title ?? "Untitled task",
       status,
-      url: content?.url ?? null,
+      url: content.url ?? null,
       contributors: getContributors(content),
-      description: content?.body ?? "",
+      description: content.body ?? "",
     };
 
     const previous = previousState?.[item.id];
 
+    // Only notify when an existing task changes
+    // from one known status to another.
     if (
       previous &&
       previous.status !== null &&
-      previous.status !== "Done" &&
-      status === "Done"
+      status !== null &&
+      previous.status !== status
     ) {
-      await onTaskDone({
+      const change = {
         ...taskState,
         projectTitle,
-      });
+        previousStatus: previous.status,
+        newStatus: status,
+      };
 
-      await saveState({
-        ...previousState,
-        ...currentState,
-        [item.id]: taskState,
-      });
+      if (onStatusChanged) {
+        await onStatusChanged(change);
+      }
+
+      console.log(
+        `Status changed: ${taskState.title} | ${previous.status} -> ${status}`
+      );
     }
 
     currentState[item.id] = taskState;
   }
 
+  // Save the new state after processing all changes.
   await saveState(currentState);
 
   console.log(
@@ -409,7 +422,7 @@ async function getCompletedTasks() {
 
   const tasks = items
     .filter(
-      (item) => item.status?.name === "Done"
+      (item) => item.status?.name?.toLowerCase() === "done"
     )
     .map((item) => ({
       title: item.content?.title ?? "Untitled task",
@@ -447,7 +460,7 @@ async function getInProgressTasks() {
   // Filter by BOTH status and current sprint.
   const matchingItems = items.filter((item) => {
     return (
-      item.status?.name === "In progress" &&
+      item.status?.name?.toLowerCase() === "in progress" &&
       item.sprint?.iterationId === sprint.id
     );
   });
@@ -475,21 +488,6 @@ async function getInProgressTasks() {
     })
   );
 
-  console.log("\n--- DEBUG: PROJECT TASKS ---");
-
-  console.log("Current sprint:", sprint);
-
-  for (const item of items) {
-    console.log({
-      title: item.content?.title,
-      status: item.status?.name,
-      sprint: item.sprint?.title,
-      iterationId: item.sprint?.iterationId,
-    });
-  }
-
-  console.log("--- END DEBUG ---\n");
-
   console.log(
     `Found ${tasks.length} In Progress tasks in sprint "${sprint.title}".`
   );
@@ -502,10 +500,10 @@ async function getInProgressTasks() {
 }
 
 // Start the periodic GitHub project monitor.
-async function startProjectMonitor(onTaskDone) {
+async function startProjectMonitor(onStatusChanged) {
   while (true) {
     try {
-      await checkProject(onTaskDone);
+      await checkProject(onStatusChanged);
     } catch (error) {
       console.error(
         "GitHub project check failed:",
