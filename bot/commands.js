@@ -9,6 +9,15 @@ const {
   getInProgressTasks,
 } = require("./github-projects");
 
+const discordIds = new Map(
+  Object.entries(
+    JSON.parse(process.env.GITHUB_DISCORD_MAP || "{}")
+  ).map(([username, id]) => [
+    username.toLowerCase(),
+    String(id),
+  ])
+);
+
 const commands = [
   new SlashCommandBuilder()
     .setName("ping")
@@ -116,100 +125,125 @@ async function execute(interaction) {
 
   // LOAD
     if (commandName === "load") {
-    await interaction.deferReply({ ephemeral: false });
+        await interaction.deferReply({ ephemeral: false });
 
-    try {
-        const { projectTitle, tasks } = await getInProgressTasks();
+        try {
+            const { projectTitle, tasks } = await getInProgressTasks();
 
-        if (!tasks.length) {
-        return interaction.editReply(
-            "There are currently no tasks in progress."
-        );
-        }
+            if (!tasks.length) {
+            return interaction.editReply(
+                "There are currently no tasks in progress."
+            );
+            }
 
-        const chunks = [];
-        let currentMessage =
-        `# ${projectTitle}\n` +
-        `## Tasks in progress: ${tasks.length}\n\n`;
+            const chunks = [];
+            const allowedUserIds = new Set();
 
-        for (const [index, task] of tasks.entries()) {
-        let taskOutput = `**${index + 1}. ${task.title}**\n`;
+            let currentMessage =
+            `# ${projectTitle}\n` +
+            `## Tasks in progress: ${tasks.length}\n\n`;
 
-        if (task.url) {
-            taskOutput += `${task.url}\n`;
-        }
+            for (const [index, task] of tasks.entries()) {
+            let taskOutput = `**${index + 1}. ${task.title}**\n`;
 
-        taskOutput += `**Contributors:** ${
-            task.contributors?.length
-            ? task.contributors.join(", ")
-            : "None assigned"
-        }\n`;
+            if (task.url) {
+                taskOutput += `${task.url}\n`;
+            }
 
-        const comments = task.comments ?? [];
+            // Convert GitHub contributors into Discord mentions.
+            const contributorTags = (task.contributors ?? []).map(
+                (login) => {
+                const discordId = discordIds.get(login.toLowerCase());
 
-        taskOutput += `**Comments (${comments.length}):**\n`;
+                if (discordId && /^\d{17,20}$/.test(discordId)) {
+                    allowedUserIds.add(discordId);
+                    return `<@${discordId}>`;
+                }
 
-        if (!comments.length) {
-            taskOutput += "No comments yet.\n";
-        } else {
-            for (const comment of comments) {
-            const author =
-                comment.author?.login ?? "Unknown user";
+                return `@${login}`;
+                }
+            );
 
-            const date = new Date(
-                comment.createdAt
-            ).toLocaleString();
+            taskOutput += `**Contributors:** ${
+                contributorTags.length
+                ? contributorTags.join(", ")
+                : "None assigned"
+            }\n`;
 
-            taskOutput += `- **${author}** (${date}):\n`;
-            taskOutput += `${comment.body}\n`;
+            const comments = task.comments ?? [];
 
-            if (comment.url) {
-                taskOutput += `${comment.url}\n`;
+            taskOutput += `**Comments (${comments.length}):**\n`;
+
+            if (!comments.length) {
+                taskOutput += "No comments yet.\n";
+            } else {
+                for (const comment of comments) {
+                const author =
+                    comment.author?.login ?? "Unknown user";
+
+                const date = new Date(
+                    comment.createdAt
+                ).toLocaleString();
+
+                taskOutput += `- **${author}** (${date}):\n`;
+                taskOutput += `${comment.body}\n`;
+
+                if (comment.url) {
+                    taskOutput += `${comment.url}\n`;
+                }
+                }
+            }
+
+            taskOutput += "\n---\n\n";
+
+            // Split between tasks whenever possible.
+            if (
+                currentMessage.length + taskOutput.length > 1900 &&
+                currentMessage.trim().length > 0
+            ) {
+                chunks.push(currentMessage);
+                currentMessage = "";
+            }
+
+            // Handle an individual task exceeding the limit.
+            if (taskOutput.length > 1900) {
+                for (let i = 0; i < taskOutput.length; i += 1900) {
+                chunks.push(taskOutput.slice(i, i + 1900));
+                }
+            } else {
+                currentMessage += taskOutput;
             }
             }
-        }
 
-        taskOutput += "\n---\n\n";
-
-        // Split only between tasks when possible.
-        if (
-            currentMessage.length + taskOutput.length > 1900 &&
-            currentMessage.trim().length > 0
-        ) {
+            if (currentMessage.trim()) {
             chunks.push(currentMessage);
-            currentMessage = "";
-        }
-
-        // Handle an individual task that exceeds the message limit.
-        if (taskOutput.length > 1900) {
-            for (let i = 0; i < taskOutput.length; i += 1900) {
-            chunks.push(taskOutput.slice(i, i + 1900));
             }
-        } else {
-            currentMessage += taskOutput;
+
+            const allowedMentions = {
+            parse: [],
+            users: [...allowedUserIds],
+            };
+
+            await interaction.editReply({
+            content: chunks.shift(),
+            allowedMentions,
+            });
+
+            for (const chunk of chunks) {
+            await interaction.followUp({
+                content: chunk,
+                ephemeral: false,
+                allowedMentions,
+            });
+            }
+
+        } catch (error) {
+            console.error("Load command failed:", error);
+
+            return interaction.editReply(
+            "Unable to retrieve in-progress tasks right now."
+            );
         }
-        }
-
-        if (currentMessage.trim()) {
-        chunks.push(currentMessage);
-        }
-
-        await interaction.editReply(chunks.shift());
-
-        for (const chunk of chunks) {
-        await interaction.followUp({
-            content: chunk,
-            ephemeral: false,
-        });
-        }
-
-    } catch (error) {
-        console.error("Load command failed:", error);
-
-        return interaction.editReply(
-        "Unable to retrieve in-progress tasks right now."
-        );
-    }
     }
 }
 

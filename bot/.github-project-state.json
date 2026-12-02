@@ -1,4 +1,13 @@
 {
+  "PVTI_lADOE0nuqc4BiHkBzhNK1Nw": {
+    "title": "Creating the bot intergration between discord and trello",
+    "status": "Done",
+    "url": "https://github.com/Power-Jam/Power-Jammer/issues/2",
+    "contributors": [
+      "JipVoss"
+    ],
+    "description": "Creating a bot which is going to take the tasks and put them up as milestone as soon as the task has been completed to automatically update the team about the progress of certain tasks."
+  },
   "PVTI_lADOE0nuqc4BiHkBzhLuhY8": {
     "title": "Fix RFID readers",
     "status": "In progress",
@@ -963,15 +972,6 @@
     "url": "https://github.com/Power-Jam/Issues/issues/102",
     "contributors": [],
     "description": "The desing is needed to create a design of the AI model and how the software components interact with each other."
-  },
-  "PVTI_lADOE0nuqc4BiHkBzhNK1Nw": {
-    "title": "Creating the bot intergration between discord and trello",
-    "status": "To-Do",
-    "url": "https://github.com/Power-Jam/Power-Jammer/issues/2",
-    "contributors": [
-      "JipVoss"
-    ],
-    "description": "Creating a bot which is going to take the tasks and put them up as milestone as soon as the task has been completed to automatically update the team about the progress of certain tasks."
   },
   "PVTI_lADOE0nuqc4BiHkBzhNac_I": {
     "title": "Brainstorm about onboarding",
